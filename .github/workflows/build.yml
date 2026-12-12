@@ -69,9 +69,9 @@ jobs:
         mkdir -p repo
         find ./ -name '*.pkg.tar.gz' -not -path './repo/*' -exec cp {} repo/ \;
         cd repo
-        ${PSVITADEV}/share/pacman/bin/repo-add psv-libraries.db.tar.gz *.pkg.tar.gz
-        mv psv-libraries.db.tar.gz psv-libraries.db
-        mv psv-libraries.files.tar.gz psv-libraries.files
+        ${PSVITADEV}/share/pacman/bin/repo-add psv-tools-noarch.db.tar.gz *.pkg.tar.gz
+        mv psv-tools-noarch.db.tar.gz psv-tools-noarch.db
+        mv psv-tools-noarch.files.tar.gz psv-tools-noarch.files
         tar -cvf ../repo.tar ./*
     - name: Upload repo artifact
       uses: actions/upload-artifact@v7
