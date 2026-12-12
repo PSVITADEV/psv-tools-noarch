@@ -1,0 +1,21 @@
+pkgname=psv-pkg-config
+pkgver=20261212
+pkgrel=1
+pkgdesc="A pkg-config wrapper for the PSVITADEV SDK."
+arch=(any)
+url="https://psvitadev.github.io/"
+license=('Unlicense')
+groups=('psv-tools-noarch')
+depends=()
+makedepends=()
+optdepends=()
+source=("psv-pkg-config" "LICENSE")
+sha256sums=("SKIP" "SKIP")
+
+package() {
+    mkdir -m 755 -p "${pkgdir}/bin"
+    install -m 755 psv-pkg-config "${pkgdir}/bin/"
+
+    mkdir -m 755 -p "${pkgdir}/share/licenses/${pkgname}"
+    install -m 644 LICENSE "${pkgdir}/share/licenses/${pkgname}/"
+}
