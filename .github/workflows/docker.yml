@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   docker_build:
+    if: github.repository_owner == 'PSVITADEV'
     runs-on: ubuntu-latest
 
     steps:
