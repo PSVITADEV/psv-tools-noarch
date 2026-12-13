@@ -46,7 +46,7 @@ jobs:
           pkgver="$(psv-makepkg --printsrcinfo --asroot|grep "pkgver = "|tr -d ' '|cut -f2 -d'=')"
           pkgrel="$(psv-makepkg --printsrcinfo --asroot|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
           if sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}"; then
-            archivename="${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
+            archivename="${pkgname}-${pkgver}-${pkgrel}-any.pkg.tar.gz"
             echo "Package version ${archivename} already exists, using version from repo"
             cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
           fi
