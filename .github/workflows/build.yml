@@ -42,6 +42,14 @@ jobs:
         for f in ${{ matrix.packages }}; do
           chown -R build:build $f
           cd $f
+          pkgname="$(psv-makepkg --printsrcinfo --asroot|grep "pkgname = "|tr -d ' '|cut -f2 -d'=')"
+          pkgver="$(psv-makepkg --printsrcinfo --asroot|grep "pkgver = "|tr -d ' '|cut -f2 -d'=')"
+          pkgrel="$(psv-makepkg --printsrcinfo --asroot|grep "pkgrel = "|tr -d ' '|cut -f2 -d'=')"
+          if sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -Swdd --noconfirm --noprogress "${pkgname}=${pkgver}-${pkgrel}"; then
+            archivename="${pkgname}-${pkgver}-${pkgrel}-${ARCH}.pkg.tar.gz"
+            echo "Package version ${archivename} already exists, using version from repo"
+            cp "${PSVITADEV}/var/cache/pacman/pkg/${archivename}" ./
+          fi
           sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noconfirm --noprogressbar
           sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -U --noconfirm *.pkg.tar.gz
           cd ..
