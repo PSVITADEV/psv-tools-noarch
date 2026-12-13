@@ -4,6 +4,10 @@ on:
   repository_dispatch:
     types: [docker_build]
 
+concurrency:
+  group: docker_build
+  cancel-in-progress: false
+
 permissions:
   contents: read
   id-token: write
